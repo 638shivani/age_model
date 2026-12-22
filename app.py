@@ -7,8 +7,101 @@ from PIL import Image
 from tensorflow.keras.applications.mobilenet_v2 import preprocess_input
 from tensorflow.keras.models import load_model
 
-st.set_page_config(page_title="AgeLens", layout="centered")
-st.title("AgeLens — Age Group Classifier")
+st.set_page_config(page_title="AgeLens", page_icon="🔵", layout="centered")
+
+st.markdown(
+    """
+    <style>
+        .stApp {
+            background: radial-gradient(circle at top, #0c1933 0%, #05070d 55%);
+            color: #f1f5f9;
+        }
+        .ag-hero {
+            background: linear-gradient(135deg, #0b1324 0%, #0f2347 100%);
+            border: 1px solid rgba(59, 130, 246, 0.35);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+        .ag-kicker {
+            color: #60a5fa;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+        }
+        .ag-title {
+            color: #ffffff;
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .ag-sub {
+            color: #94a3b8;
+            font-size: 0.95rem;
+            margin-top: 6px;
+            margin-bottom: 0;
+        }
+        .ag-card {
+            background: #0b1220;
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 14px;
+            padding: 18px 20px;
+        }
+        .ag-label {
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+        .ag-pred {
+            color: #ffffff;
+            font-size: 1.65rem;
+            font-weight: 700;
+            margin: 4px 0 6px 0;
+        }
+        .ag-range {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+        .stTabs [data-baseweb="tab-list"] {
+            gap: 8px;
+        }
+        .stTabs [data-baseweb="tab"] {
+            background-color: #0b1220;
+            border: 1px solid rgba(59, 130, 246, 0.25);
+            border-radius: 10px;
+            color: #cbd5e1;
+            padding: 8px 16px;
+        }
+        .stTabs [aria-selected="true"] {
+            background-color: #1d4ed8 !important;
+            border-color: #60a5fa !important;
+            color: #ffffff !important;
+        }
+        div[data-testid="stProgress"] > div > div > div {
+            background: linear-gradient(90deg, #2563eb 0%, #60a5fa 100%);
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
+    """
+    <div class="ag-hero">
+        <div class="ag-kicker">MobileNetV2 Vision</div>
+        <h1 class="ag-title">AgeLens</h1>
+        <p class="ag-sub">Upload a portrait or snap a camera photo to classify age group and age range.</p>
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Matches alphabetical folder order from image_dataset_from_directory
 CLASS_INFO = [
@@ -109,15 +202,21 @@ if img_source is not None:
     top_idx = int(np.argmax(probs))
     _, top_label, top_range = CLASS_INFO[top_idx]
 
-    col1, col2 = st.columns([1, 1.3])
+    col1, col2 = st.columns([1, 1.3], gap="medium")
     with col1:
-        st.image(face_img, caption="Face cropped before classification", use_container_width=True)
+        st.image(face_img, caption="Detected / Cropped Face", use_container_width=True)
     with col2:
-        st.caption("PREDICTED CATEGORY")
-        st.subheader(top_label)
-        st.write(f"Estimated age range: **{top_range}**")
-
-        st.markdown("### Class probabilities")
+        st.markdown(
+            f"""
+            <div class="ag-card">
+                <div class="ag-label">Predicted Category</div>
+                <div class="ag-pred">{top_label}</div>
+                <div class="ag-range">Estimated age range: <strong>{top_range}</strong></div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        st.markdown("#### Class Probabilities")
         for idx, (_, label, _) in enumerate(CLASS_INFO):
             p = float(probs[idx])
             st.write(f"**{label}** · {p * 100:.1f}%")
