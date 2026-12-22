@@ -19,7 +19,7 @@ CLASS_INFO = [
 ]
 
 MODEL_PATH = Path(__file__).resolve().parent / "agelens_model.keras"
-DRIVE_FILE_ID = "https://colab.research.google.com/drive/1yLuuRZm9iCh1iQ1bRgp26qd_1yfNc_SV?usp=drive_link"  # Replace with your Google Drive file ID
+DRIVE_FILE_ID = "https://drive.google.com/file/d/1kkBH3h4MtDXdwb17oFRFR-oDKozsr-Az/view?usp=sharing"  # Replace with your Google Drive file ID
 
 
 def _download_model_if_missing():
