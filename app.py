@@ -19,17 +19,12 @@ CLASS_INFO = [
 ]
 
 MODEL_PATH = Path(__file__).resolve().parent / "agelens_model.keras"
-DRIVE_FILE_ID = "https://drive.google.com/file/d/1kkBH3h4MtDXdwb17oFRFR-oDKozsr-Az/view?usp=sharing"  # Replace with your Google Drive file ID
+DRIVE_FILE_ID = "1kkBH3h4MtDXdwb17oFRFR-oDKozsr-Az"
 
 
 def _download_model_if_missing():
     if MODEL_PATH.exists():
         return
-
-    if DRIVE_FILE_ID == "PASTE_YOUR_DRIVE_FILE_ID_HERE":
-        raise FileNotFoundError(
-            "agelens_model.keras not found and DRIVE_FILE_ID is not set."
-        )
 
     url = f"https://drive.google.com/uc?export=download&id={DRIVE_FILE_ID}"
     tmp_path = MODEL_PATH.with_suffix(".download")
@@ -38,7 +33,6 @@ def _download_model_if_missing():
         req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
         with urllib.request.urlopen(req) as resp, open(tmp_path, "wb") as out:
             data = resp.read()
-            # Guard against Google Drive returning an HTML confirmation page instead of the model
             if data.lstrip().startswith(b"<!DOCTYPE") or data.lstrip().startswith(b"<html"):
                 raise RuntimeError(
                     "Google Drive returned an HTML page instead of the model file. "
